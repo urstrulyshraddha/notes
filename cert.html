@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certification // Second Brain</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbarinner">
+      <a href="hub.html" class="brand">
+        <i data-lucide="brain-circuit" width="20" height="20"></i>
+        <span>secondbrain</span>
+      </a>
+      <div class="navactions">
+        <button id="themetoggle" class="iconbtn"></button>
+        <button id="lockbtn" class="iconbtn">
+          <i data-lucide="lock" width="16" height="16"></i>
+          <span>Lock</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="track" class="track"></nav>
+
+  <main class="container">
+    <div id="certheader" class="pageheader"></div>
+    <section id="courselist"></section>
+  </main>
+
+  <script type="module">
+    import { requireAuth, lockVault } from "./auth.js";
+    import { initTheme, toggleTheme, renderIcons } from "./theme.js";
+
+    requireAuth();
+    initTheme();
+
+    document.getElementById("themetoggle").addEventListener("click", toggleTheme);
+    document.getElementById("lockbtn").addEventListener("click", lockVault);
+
+    const params = new URLSearchParams(window.location.search);
+    const certId = params.get("id");
+
+    const res = await fetch("catalog.json");
+    const data = await res.json();
+    const cert = data.certifications.find((c) => c.id === certId);
+
+    if (!cert) {
+      window.location.href = "hub.html";
+    }
+
+    document.title = `${cert.title} // Second Brain`;
+
+    document.getElementById("track").innerHTML = `
+      <a href="hub.html"><i data-lucide="home" width="14" height="14"></i> Hub</a>
+      <i data-lucide="chevron-right" width="14" height="14"></i>
+      <span class="current">${cert.title}</span>
+    `;
+
+    document.getElementById("certheader").innerHTML = `
+      <h1>${cert.title}</h1>
+      <p>${cert.description}</p>
+    `;
+
+    document.getElementById("courselist").innerHTML = cert.courses
+      .map(
+        (course) => `
+        <div class="courseblock">
+          <h2 class="coursetitle">
+            <i data-lucide="book-open" width="20" height="20"></i>
+            <span>${course.title}</span>
+          </h2>
+          <div class="modulelist">
+            ${course.modules
+              .map(
+                (mod) => `
+                <a href="reader.html?cert=${cert.id}&course=${course.id}&mod=${mod.id}" class="moduleitem">
+                  <span>${mod.title}</span>
+                  <i data-lucide="file-text" width="16" height="16"></i>
+                </a>
+              `
+              )
+              .join("")}
+          </div>
+        </div>
+      `
+      )
+      .join("");
+
+    renderIcons();
+  </script>
+</body>
+</html>

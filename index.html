@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Access Gate // Second Brain</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="gatebody">
+  <canvas id="bgcanvas"></canvas>
+
+  <div class="gatetop">
+    <button id="themetoggle" class="iconbtn"></button>
+  </div>
+
+  <div class="gatewrap">
+    <div class="gatehero">
+      <div class="gatetitle">
+        <i data-lucide="shield-check" width="32" height="32"></i>
+        <span>Hello Shraddha!</span>
+      </div>
+      <p class="gatesub">Welcome to Study Vault<span class="cursor"></span></p>
+    </div>
+
+    <div class="gatecard">
+      <form id="gateform" class="gateform">
+        <input
+          type="password"
+          id="passcode"
+          class="gateinput"
+          placeholder="ENTER ACCESS CODE"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="gatebtn">
+          <i data-lucide="unlock" width="18" height="18"></i>
+          <span>Unlock Vault</span>
+        </button>
+        <div id="errormsg" class="errormsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { verifyPasscode } from "./auth.js";
+    import { initTheme, toggleTheme, renderIcons } from "./theme.js";
+    import { initParticles } from "./particles.js";
+
+    initTheme();
+    renderIcons();
+    initParticles("bgcanvas");
+
+    document.getElementById("themetoggle").addEventListener("click", toggleTheme);
+
+    document.getElementById("gateform").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("passcode").value;
+      const err = document.getElementById("errormsg");
+      const ok = await verifyPasscode(input);
+      if (ok) {
+        window.location.href = "hub.html";
+      } else {
+        err.textContent = "Access denied. Try again.";
+      }
+    });
+  </script>
+</body>
+</html>

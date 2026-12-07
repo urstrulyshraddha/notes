@@ -1,0 +1,39 @@
+{
+  "certifications": [
+    {
+      "id": "googlecyber",
+      "title": "Google Cybersecurity",
+      "provider": "Google",
+      "icon": "shield-check",
+      "description": "Core cybersecurity foundations, security frameworks, and analyst workflows.",
+      "courses": [
+        {
+          "id": "foundations",
+          "title": "Foundations of Cybersecurity",
+          "modules": [
+            { "id": "m1", "title": "Module 1", "file": "notes/googlefoundations/module1.md" },
+            { "id": "m2", "title": "Module 2", "file": "notes/googlefoundations/module2.md" },
+            { "id": "m3", "title": "Module 3", "file": "notes/googlefoundations/module3.md" },
+            { "id": "m4", "title": "Module 4", "file": "notes/googlefoundations/module4.md" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibmdifr",
+      "title": "IBM Incident Response & Digital Forensics",
+      "provider": "IBM",
+      "icon": "terminal",
+      "description": "Incident response lifecycle, forensic evidence handling, and log analysis.",
+      "courses": [
+        {
+          "id": "irdf",
+          "title": "Incident Response and Digital Forensics",
+          "modules": [
+            { "id": "m1", "title": "Module 1", "file": "notes/ibmdifr/module1.md" }
+          ]
+        }
+      ]
+    }
+  ]
+}

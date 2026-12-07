@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hub // Second Brain</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbarinner">
+      <a href="hub.html" class="brand">
+        <i data-lucide="brain-circuit" width="20" height="20"></i>
+        <span>secondbrain</span>
+      </a>
+      <div class="navactions">
+        <button id="themetoggle" class="iconbtn"></button>
+        <button id="lockbtn" class="iconbtn">
+          <i data-lucide="lock" width="16" height="16"></i>
+          <span>Lock</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="track">
+    <span class="current"><i data-lucide="home" width="14" height="14"></i> Hub</span>
+  </nav>
+
+  <main class="container">
+    <div class="pageheader">
+      <h1>Certifications</h1>
+      <p>Select a certification track to browse courses, modules, and study notes.</p>
+    </div>
+
+    <section id="certgrid" class="grid"></section>
+  </main>
+
+  <script type="module">
+    import { requireAuth, lockVault } from "./auth.js";
+    import { initTheme, toggleTheme, renderIcons } from "./theme.js";
+
+    requireAuth();
+    initTheme();
+
+    document.getElementById("themetoggle").addEventListener("click", toggleTheme);
+    document.getElementById("lockbtn").addEventListener("click", lockVault);
+
+    const res = await fetch("catalog.json");
+    const data = await res.json();
+    const grid = document.getElementById("certgrid");
+
+    grid.innerHTML = data.certifications
+      .map((cert) => {
+        const modCount = cert.courses.reduce((sum, c) => sum + c.modules.length, 0);
+        return `
+          <a href="cert.html?id=${cert.id}" class="card">
+            <div class="cardtop">
+              <span class="badge">${cert.provider}</span>
+              <i data-lucide="${cert.icon}" class="cardicon" width="22" height="22"></i>
+            </div>
+            <h2>${cert.title}</h2>
+            <p>${cert.description}</p>
+            <div class="cardmeta">
+              <span>${cert.courses.length} course(s) · ${modCount} module(s)</span>
+              <i data-lucide="arrow-right" width="16" height="16"></i>
+            </div>
+          </a>
+        `;
+      })
+      .join("");
+
+    renderIcons();
+  </script>
+</body>
+</html>
