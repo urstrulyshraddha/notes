@@ -26,10 +26,22 @@
 
   <nav id="track" class="track"></nav>
 
+  <div id="sidebarbackdrop" class="sidebarbackdrop"></div>
+
+  <button id="mobiletopicsbtn" class="mobiletopicsbtn" aria-label="Open Topics">
+    <i data-lucide="list-tree" width="18" height="18"></i>
+    <span>Topics</span>
+  </button>
+
   <main class="container">
     <div class="readerlayout">
-      <aside class="topicspanel">
-        <h3><i data-lucide="list-tree" width="15" height="15"></i> Topics</h3>
+      <aside id="topicspanel" class="topicspanel">
+        <div class="topicsheader">
+          <h3><i data-lucide="list-tree" width="15" height="15"></i> Topics</h3>
+          <button id="closepanelbtn" class="closepanelbtn" aria-label="Close Topics">
+            <i data-lucide="x" width="18" height="18"></i>
+          </button>
+        </div>
         <ul id="topiclist" class="topiclist"></ul>
       </aside>
 
@@ -49,6 +61,28 @@
 
     document.getElementById("themetoggle").addEventListener("click", toggleTheme);
     document.getElementById("lockbtn").addEventListener("click", lockVault);
+
+    // Mobile drawer controls
+    const topicsPanel = document.getElementById("topicspanel");
+    const backdrop = document.getElementById("sidebarbackdrop");
+    const openBtn = document.getElementById("mobiletopicsbtn");
+    const closeBtn = document.getElementById("closepanelbtn");
+
+    function openDrawer() {
+      topicsPanel.classList.add("open");
+      backdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDrawer() {
+      topicsPanel.classList.remove("open");
+      backdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    openBtn.addEventListener("click", openDrawer);
+    closeBtn.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
 
     const params = new URLSearchParams(window.location.search);
     const certId = params.get("cert");
@@ -87,22 +121,73 @@
         ? marked.parse(rawMd)
         : `<h1>${mod.title}</h1><p>No notes added yet. Start writing in Obsidian!</p>`;
 
-      // Auto-build Topics sidebar from h2 and h3 headings
-      const headings = contentEl.querySelectorAll("h2, h3");
+      // Group h3 subtopics under their parent h2 topic
+      const headings = Array.from(contentEl.querySelectorAll("h2, h3"));
       const topicList = document.getElementById("topiclist");
 
       if (headings.length === 0) {
-        topicList.innerHTML = `<li style="color:var(--muted);font-size:0.82rem;">Use ## headings in Obsidian to populate topics.</li>`;
+        topicList.innerHTML = `<li style="color:var(--muted);font-size:0.84rem;">Use ## headings in Obsidian to populate topics.</li>`;
       } else {
+        const groups = [];
         headings.forEach((h, idx) => {
           const id = `topic${idx}`;
           h.id = id;
+          if (h.tagName === "H2") {
+            groups.push({ id, text: h.textContent, subs: [] });
+          } else if (h.tagName === "H3") {
+            if (groups.length === 0) {
+              groups.push({ id, text: h.textContent, subs: [] });
+            } else {
+              groups[groups.length - 1].subs.push({ id, text: h.textContent });
+            }
+          }
+        });
+
+        groups.forEach((group) => {
           const li = document.createElement("li");
-          const a = document.createElement("a");
-          a.href = `#${id}`;
-          a.textContent = h.textContent;
-          if (h.tagName === "H3") a.classList.add("subtopic");
-          li.appendChild(a);
+          li.className = "topicgroup";
+
+          const row = document.createElement("div");
+          row.className = "topicrow";
+
+          const link = document.createElement("a");
+          link.href = `#${group.id}`;
+          link.textContent = group.text;
+          link.addEventListener("click", closeDrawer);
+          row.appendChild(link);
+
+          if (group.subs.length > 0) {
+            const toggleBtn = document.createElement("button");
+            toggleBtn.className = "topictoggle";
+            toggleBtn.setAttribute("aria-label", "Toggle subtopics");
+            toggleBtn.innerHTML = `<i data-lucide="chevron-right" width="15" height="15"></i>`;
+
+            const subUl = document.createElement("ul");
+            subUl.className = "subtopiclist";
+
+            group.subs.forEach((sub) => {
+              const subLi = document.createElement("li");
+              const subLink = document.createElement("a");
+              subLink.href = `#${sub.id}`;
+              subLink.textContent = sub.text;
+              subLink.className = "subtopic";
+              subLink.addEventListener("click", closeDrawer);
+              subLi.appendChild(subLink);
+              subUl.appendChild(subLi);
+            });
+
+            toggleBtn.addEventListener("click", () => {
+              toggleBtn.classList.toggle("open");
+              subUl.classList.toggle("open");
+            });
+
+            row.appendChild(toggleBtn);
+            li.appendChild(row);
+            li.appendChild(subUl);
+          } else {
+            li.appendChild(row);
+          }
+
           topicList.appendChild(li);
         });
       }
