@@ -93,19 +93,71 @@ Security roles require a blend of **transferable skills** (applicable across car
 
 | Skill | Application in Security |
 | :--- | :--- |
-| **Communication** | Explaining threats, risks, and vulnerabilities to non-technical audiences; interpreting policies for employees; reporting findings to supervisors. |
+| **Communication** | Explaining threats, risks, and vulnerabilities to both technical and non-technical audiences; interpreting policies for employees; reporting findings to supervisors. |
 | **Collaboration** | Working cross-functionally with engineers, digital forensic investigators, ethical hackers, and project/program managers (e.g., rolling out a new security feature). |
 | **Analysis** | Evaluating complex scenarios to recommend tools that balance operational efficiency with internal network defense. |
-| **Problem-Solving** | Identifying, diagnosing, and resolving security issues; tracking threat actor trends to anticipate future attacks. |
+| **Problem-Solving** | Proactively recognizing attack patterns, diagnosing root issues, and finding efficient risk-minimizing solutions (often requiring practical compromise rather than a "perfect" fix). |
+| **Time Management** | Operating with urgency and prioritizing the most critical threats first to minimize potential damage to assets and data. |
+| **Growth Mindset** | Committing to continuous learning as technologies, tools, and attacker tactics rapidly evolve. |
+| **Diverse Perspectives** | Fostering mutual respect and varied viewpoints within teams to uncover better, more comprehensive security solutions. |
 
 ### Technical Skills
 
-| Skill | Purpose & Examples |
+| Skill / Tool | Purpose & Examples |
 | :--- | :--- |
-| **Programming (Python, SQL)** | Automating repetitive security tasks, querying data, and identifying error messages. |
-| **SIEM Tools** | **Security Information and Event Management** platforms used to identify and analyze threats, risks, and vulnerabilities (e.g., triggering an alert when an unknown user accesses a system). |
+| **Programming (Python, SQL)** | Automating time-consuming tasks, identifying error messages, searching data for potential threats, and organizing/analyzing information to spot security patterns. |
+| **SIEM Tools** | **Security Information and Event Management** platforms that collect and analyze **log data** (records of events, such as unusual login behavior) to monitor critical activity and surface threats, risks, and vulnerabilities. |
+| **Intrusion Detection Systems (IDS)** | Tools that monitor system and network activity and trigger alerts for possible intrusions or malicious behavior (e.g., unauthorized network access). |
 | **Computer Forensics** | Identifying, analyzing, and preserving digital/criminal evidence across networks, computers, and electronic devices following an incident. |
+| **Threat Landscape Knowledge** | Tracking current trends in threat actors, malware, and attack methodologies to build stronger defenses and recognize emerging threats (e.g., new ransomware variants). |
+| **Incident Response** | Following established organizational policies and procedures when an alert fires (e.g., malware detection) to investigate the root cause and remediate the issue. |
 
-> **Workflow Connection:** In practice, these technical skills chain together—a **SIEM** tool alerts you to an unauthorized login, and **computer forensics** is used to investigate the breach and preserve evidence.
+> **Exam Distinction (SIEM vs. IDS):** Both generate alerts, but they operate differently. An **IDS** monitors live system/network activity for signs of intrusion, while a **SIEM** aggregates and analyzes **log data** (event records) across the environment to detect broader threats, risks, and vulnerabilities.
+
+
+## Protecting Data & Why Security Matters
+
+### Legal, Ethical, and Business Impact
+
+* **Dual Obligation:** Maintaining security carries both **legal implications** and **moral considerations** (ethical standing), alongside protecting business continuity.
+* **Blast Radius of a Breach:** Data leaks harm not only an organization's reputation, but also the lives and reputations of its users, clients, customers, and vendors.
+* **Trust as Growth:** Strong security increases user trust, which directly supports financial growth and ongoing business referrals.
+
+### PII vs. SPII
+
+Threat actors actively target personal data during breaches. Understanding the classification determines how strictly the data must be protected:
+
+| Category | Definition | Risk & Handling | Common Examples |
+| :--- | :--- | :--- | :--- |
+| **PII** (Personally Identifiable Information) | Any information used to infer an individual's identity. | Standard privacy and protection controls. | Full name, date of birth, physical address, phone number, email address, **IP address**. |
+| **SPII** (Sensitive Personally Identifiable Information) | A specific subset of PII requiring **stricter handling guidelines**. | Significantly more damaging to the individual if stolen. | Social Security Numbers (SSNs), medical records, financial information, biometric data (e.g., facial recognition). |
+
+> **Exam Trap:** Don't overlook **IP addresses**—they are classified as **PII**. Also remember that **SPII** is a subset of PII distinguished by stricter handling requirements and higher potential harm (SSN, medical, financial, biometrics).
+
+### Identity Theft
+
+* **Definition:** The act of stealing personal information to commit fraud while impersonating a victim.
+* **Primary Concern:** The main risk when PII or SPII is compromised, leaked, or stolen.
+* **Primary Objective:** Financial gain.
+
+## Module 1 Glossary
+
+| Term | Definition |
+| :--- | :--- |
+| **Cloud Security** | Ensuring assets stored in the cloud are properly configured and access is limited to authorized users. |
+| **Cybersecurity (Security)** | Ensuring confidentiality, integrity, and availability of information by protecting networks, devices, people, and data from unauthorized access or criminal exploitation. |
+| **Internal Threat** | A current or former employee, external vendor, or trusted partner who poses a security risk. |
+| **Network Security** | Keeping an organization's network infrastructure secure from unauthorized access. |
+| **Personally Identifiable Information (PII)** | Any information used to infer an individual's identity. |
+| **Security Posture** | An organization's ability to manage its defense of critical assets and data and react to change. |
+| **Sensitive Personally Identifiable Information (SPII)** | A specific type of PII that falls under stricter handling guidelines. |
+| **Technical Skills** | Skills that require knowledge of specific tools, procedures, and policies. |
+| **Threat** | Any circumstance or event that can negatively impact assets. |
+| **Threat Actor** | Any person or group who presents a security risk. |
+| **Transferable Skills** | Skills from other areas that can apply to different careers. |
+
+> **Exam Trap (Threat vs. Threat Actor):** A **threat** is the *circumstance or event* that can harm assets (e.g., a data breach or natural disaster), whereas a **threat actor** is the *person or group* presenting the security risk.
+
+
 
 
