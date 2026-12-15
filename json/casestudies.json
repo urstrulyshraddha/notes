@@ -1,0 +1,16 @@
+{
+  "casestudies": [
+    {
+      "id": "upifailedtx",
+      "title": "How UPI Handles Failed, Delayed, and Duplicate Transactions",
+      "description": "Examining idempotency, distributed reconciliation, and timeout handling across banks, PSPs, and NPCI switches.",
+      "categories": ["Fintech", "System Design", "Database Systems"],
+      "concepts": ["Idempotency Keys", "Two-Phase Reconciliation", "Async Messaging", "Distributed Locks"],
+      "difficulty": "Intermediate",
+      "date": "2026-12-15",
+      "readtime": "8 min read",
+      "tags": ["upi", "payments", "distributed-systems", "consistency"],
+      "file": "notes/casestudies/upifailedtx.md"
+    }
+  ]
+}

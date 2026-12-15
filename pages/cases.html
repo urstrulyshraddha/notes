@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Studies // Second Brain</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbarinner">
+      <div class="topbarleft">
+        <a href="hub.html" class="brand">
+          <i data-lucide="brain-circuit" width="20" height="20"></i>
+          <span>secondbrain</span>
+        </a>
+        <nav class="mainnav">
+          <a href="hub.html" class="navlink">Certifications</a>
+          <a href="cases.html" class="navlink active">Case Studies</a>
+        </nav>
+      </div>
+      <div class="navactions">
+        <button id="themetoggle" class="iconbtn"></button>
+        <button id="lockbtn" class="iconbtn">
+          <i data-lucide="lock" width="16" height="16"></i>
+          <span>Lock</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="track">
+    <a href="hub.html"><i data-lucide="home" width="14" height="14"></i> Hub</a>
+    <i data-lucide="chevron-right" width="14" height="14"></i>
+    <span class="current">Case Studies</span>
+  </nav>
+
+  <main class="container">
+    <div class="pageheader">
+      <h1>Real-World Case Studies</h1>
+      <p>Engineering breakdowns, system architectures, failure modes, and trade-offs across domains.</p>
+    </div>
+
+    <div class="filterbar">
+      <div class="searchwrap">
+        <i data-lucide="search" width="16" height="16"></i>
+        <input
+          type="text"
+          id="searchinput"
+          class="searchinput"
+          placeholder="Search by title, concept, or tag..."
+          autocomplete="off"
+        />
+      </div>
+      <select id="difficultyfilter" class="diffselect" aria-label="Filter by difficulty">
+        <option value="all">All Levels</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+      </select>
+    </div>
+
+    <div id="categorychips" class="chipbar"></div>
+
+    <section id="casegrid" class="grid"></section>
+  </main>
+
+  <script type="module">
+    import { requireAuth, lockVault } from "../js/auth.js";
+    import { initTheme, toggleTheme, renderIcons } from "../js/theme.js";
+
+    requireAuth();
+    initTheme();
+
+    document.getElementById("themetoggle").addEventListener("click", toggleTheme);
+    document.getElementById("lockbtn").addEventListener("click", lockVault);
+
+    const res = await fetch("../json/casestudies.json", { cache: "no-store" });
+    const data = await res.json();
+    const studies = data.casestudies || [];
+
+    let activeCategory = "All";
+    let searchQuery = "";
+    let activeDifficulty = "all";
+
+    const chipBar = document.getElementById("categorychips");
+    const grid = document.getElementById("casegrid");
+    const searchInput = document.getElementById("searchinput");
+    const diffSelect = document.getElementById("difficultyfilter");
+
+    // Build dynamic category chips with counts
+    const catCounts = {};
+    studies.forEach((s) => {
+      (s.categories || []).forEach((c) => {
+        catCounts[c] = (catCounts[c] || 0) + 1;
+      });
+    });
+
+    function renderChips() {
+      const cats = ["All", ...Object.keys(catCounts).sort()];
+      chipBar.innerHTML = cats
+        .map((cat) => {
+          const count = cat === "All" ? studies.length : catCounts[cat];
+          const isActive = activeCategory === cat ? "active" : "";
+          return `<button class="chip ${isActive}" data-cat="${cat}">${cat} <span>(${count})</span></button>`;
+        })
+        .join("");
+
+      chipBar.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderChips();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderGrid() {
+      const q = searchQuery.toLowerCase().trim();
+      const filtered = studies.filter((s) => {
+        const matchCat = activeCategory === "All" || (s.categories || []).includes(activeCategory);
+        const matchDiff = activeDifficulty === "all" || s.difficulty === activeDifficulty;
+        const haystack = [
+          s.title,
+          s.description,
+          ...(s.categories || []),
+          ...(s.concepts || []),
+          ...(s.tags || [])
+        ]
+          .join(" ")
+          .toLowerCase();
+        const matchSearch = !q || haystack.includes(q);
+        return matchCat && matchDiff && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="emptystate">No case studies match your current filters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((s) => {
+          const diffClass = (s.difficulty || "Intermediate").toLowerCase();
+          const catsHtml = (s.categories || [])
+            .map((c) => `<span class="badge">${c}</span>`)
+            .join("");
+          const tagsHtml = (s.tags || [])
+            .slice(0, 4)
+            .map((t) => `<span class="tag">#${t}</span>`)
+            .join("");
+
+          return `
+            <a href="case.html?id=${s.id}" class="card">
+              <div class="cardtop">
+                <div class="badgegroup">${catsHtml}</div>
+                <span class="diffbadge ${diffClass}">${s.difficulty}</span>
+              </div>
+              <h2>${s.title}</h2>
+              <p>${s.description}</p>
+              <div class="tagrow">${tagsHtml}</div>
+              <div class="cardmeta">
+                <span>${s.readtime} · ${s.date}</span>
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </div>
+            </a>
+          `;
+        })
+        .join("");
+
+      renderIcons();
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    diffSelect.addEventListener("change", (e) => {
+      activeDifficulty = e.target.value;
+      renderGrid();
+    });
+
+    renderChips();
+    renderGrid();
+  </script>
+</body>
+</html>
