@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Notes // Second Brain</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../styles.css" />
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
@@ -53,8 +53,8 @@
 
   <script type="module">
     import { marked } from "https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js";
-    import { requireAuth, lockVault } from "./auth.js";
-    import { initTheme, toggleTheme, renderIcons } from "./theme.js";
+    import { requireAuth, lockVault } from "../js/auth.js";
+    import { initTheme, toggleTheme, renderIcons } from "../js/theme.js";
 
     requireAuth();
     initTheme();
@@ -89,7 +89,7 @@
     const courseId = params.get("course");
     const modId = params.get("mod");
 
-    const res = await fetch("catalog.json");
+    const res = await fetch("../json/catalog.json");
     const data = await res.json();
 
     const cert = data.certifications.find((c) => c.id === certId);
@@ -114,7 +114,7 @@
     // Fetch & render Markdown
     const contentEl = document.getElementById("notescontent");
     try {
-      const mdRes = await fetch(mod.file, { cache: "no-store" });
+      const mdRes = await fetch(`../${mod.file}`, { cache: "no-store" });
       if (!mdRes.ok) throw new Error("Not found");
       const rawMd = await mdRes.text();
       contentEl.innerHTML = rawMd.trim()

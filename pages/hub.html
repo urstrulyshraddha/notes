@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hub // Second Brain</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../styles.css" />
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
@@ -38,8 +38,8 @@
   </main>
 
   <script type="module">
-    import { requireAuth, lockVault } from "./auth.js";
-    import { initTheme, toggleTheme, renderIcons } from "./theme.js";
+  import { requireAuth, lockVault } from "../js/auth.js";
+  import { initTheme, toggleTheme, renderIcons } from "../js/theme.js";
 
     requireAuth();
     initTheme();
@@ -47,7 +47,7 @@
     document.getElementById("themetoggle").addEventListener("click", toggleTheme);
     document.getElementById("lockbtn").addEventListener("click", lockVault);
 
-    const res = await fetch("catalog.json");
+    const res = await fetch("../json/catalog.json");
     const data = await res.json();
     const grid = document.getElementById("certgrid");
 

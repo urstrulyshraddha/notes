@@ -27,5 +27,5 @@ export function requireAuth() {
 
 export function lockVault() {
   sessionStorage.removeItem(AUTHKEY);
-  window.location.href = "index.html";
+  window.location.href = "../index.html";
 }

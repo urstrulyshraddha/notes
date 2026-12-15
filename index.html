@@ -43,9 +43,9 @@
   </div>
 
   <script type="module">
-    import { verifyPasscode } from "./auth.js";
-    import { initTheme, toggleTheme, renderIcons } from "./theme.js";
-    import { initParticles } from "./particles.js";
+  import { verifyPasscode } from "./js/auth.js";
+  import { initTheme, toggleTheme, renderIcons } from "./js/theme.js";
+  import { initParticles } from "./js/particles.js";
 
     initTheme();
     renderIcons();
@@ -59,7 +59,7 @@
       const err = document.getElementById("errormsg");
       const ok = await verifyPasscode(input);
       if (ok) {
-        window.location.href = "hub.html";
+        window.location.href = "pages/hub.html";
       } else {
         err.textContent = "Access denied. Try again.";
       }
